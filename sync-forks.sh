@@ -114,7 +114,7 @@ for repo in "${NAMES[@]}"; do
   elif printf '%s %s' "$errtxt" "$out" | grep -q 'HTTP 409\|Merge conflict'; then
     conflict=$((conflict+1)); CONFLICTS+=("$repo")
     log "conflict $repo :: $(printf '%s %s' "$errtxt" "$out" | cut -c1-180)"
-  elif printf '%s %s' "$errtxt" "$out" | grep -q 'HTTP 404'; then
+  elif printf '%s %s' "$errtxt" "$out" | grep -q 'HTTP 404\|Repository access blocked'; then
     gone=$((gone+1)); GONE+=("$repo")
     log "no-upstream $repo :: $(printf '%s %s' "$errtxt" "$out" | cut -c1-180)"
   else
